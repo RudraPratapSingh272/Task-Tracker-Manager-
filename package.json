@@ -1,0 +1,40 @@
+{
+  "name": "task-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered task tracker (Node.js + HTML/CSS/JS + MySQL + Gemini Live)",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "create-admin": "node server/scripts/create-admin.js",
+    "db:init": "node server/scripts/db-init.js",
+    "job:reminders": "node server/jobs/run.js reminders",
+    "job:daily": "node server/jobs/run.js daily",
+    "job:weekly": "node server/jobs/run.js weekly",
+    "job:due": "node server/jobs/run.js due",
+    "job:cleanup": "node server/jobs/run.js cleanup",
+    "db:migrate": "node server/scripts/db-init.js",
+    "local": "node server/scripts/local.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.5",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "mysql-memory-server": "^1.6.0"
+  }
+}
