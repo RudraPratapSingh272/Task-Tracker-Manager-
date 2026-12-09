@@ -16,4 +16,4 @@ npm run db:init
 npm start              # open http://localhost:3000/setup
 ```
 
-See **[INSTALL.md](INSTALL.md)** for Hostinger deployment, cron jobs, the AI architecture, security and the acceptance test.
+See **[INSTALL.md](INSTALL.md)** for Vercel and Hostinger deployment, cron jobs, the AI architecture, security and the acceptance test.
