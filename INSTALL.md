@@ -1,4 +1,4 @@
-# Task Tracker · Installation & Hostinger Deployment
+# Task Tracker · Installation & Deployment
 
 Stack: **Node.js 20+ (Express)** back end · **HTML/CSS/JavaScript + Bootstrap 5 + Chart.js** front end (no build step) · **MySQL 8 / MariaDB 10.4+** · **Nodemailer (SMTP)** · **Google Gemini** (text with function calling) + **Gemini Live** (real-time voice).
 
@@ -45,7 +45,19 @@ Open `http://localhost:3000/setup`, create the first administrator, then sign in
 
 Gemini Live conversations and spoken chat replies use the masculine `Charon` voice by default. To change it, set both `GEMINI_LIVE_VOICE` and `GEMINI_TTS_VOICE` to the same supported voice. If Gemini speech is unavailable, the browser fallback only uses a voice it can identify as masculine; available voices depend on the browser and operating system.
 
-## 3. Deploy on Hostinger
+## 3. Deploy on Vercel
+
+The repository includes a root Express entry point and `vercel.json`; Vercel deploys the app as a serverless function. Static files in `public/` are served by Vercel's CDN.
+
+1. Import this GitHub repository into Vercel and deploy the `main` branch.
+2. Add the environment variables from `.env.example` in **Project Settings → Environment Variables**. Use a publicly reachable MySQL 8 / MariaDB database; Vercel does not provide a MySQL server for this app. Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, a long random `SESSION_SECRET`, `APP_URL` to the deployed URL, and `TRUST_PROXY=1`.
+3. Run `npm run db:init` from a machine that can connect to that database before opening the app. Alternatively, import `database/schema.sql` and the migration files.
+4. Set a long random `CRON_SECRET` in Vercel. The configured hourly Vercel Cron calls `/api/cron` with this secret. Keep `INTERNAL_SCHEDULER=0` on Vercel; scheduled jobs are not run by a persistent process there.
+5. Add `GEMINI_API_KEY` and the SMTP settings if you want AI and email features. Open `/setup` on the deployed URL to create the administrator.
+
+**File attachments are not durable on Vercel:** the app writes uploads to the function's temporary `/tmp` directory, which can disappear between invocations. Configure a persistent object-storage service before relying on attachments in production. Database sessions and task data remain in MySQL.
+
+## 4. Deploy on Hostinger
 
 ### 3.1 Create the database
 1. hPanel → **Databases → MySQL Databases** → create a database + user, and note the name, user and password.
@@ -89,7 +101,7 @@ Put the official logo at `public/assets/img/logo.png` (square, at least 128×128
 
 ---
 
-## 4. How the AI works
+## 5. How the AI works
 
 ```
 Text:  browser → POST /api?r=ai.chat → Gemini generateContent (tools) ⇄ server executes tools → MySQL → reply
@@ -110,7 +122,7 @@ Voice: browser → POST /api?r=ai.live_token → server mints a single-use ephem
 
 **Changing models:** set `GEMINI_TEXT_MODEL` / `GEMINI_LIVE_MODEL` in the environment. The defaults (`gemini-3.8-flash`, `gemini-3.8-live`) were the current stable models in Google's documentation in November 2026. Check https://ai.google.dev/gemini-api/docs/models before deploying.
 
-## 5. Roles, teams & security
+## 6. Roles, teams & security
 
 | | Administrator | Coordinator | Team Lead | Team Member |
 |---|---|---|---|---|
