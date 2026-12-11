@@ -18,7 +18,7 @@ export async function runDueJobs(now = new Date()) {
         console.log(`[jobs] ${name}`, JSON.stringify(r));
       }
     }
-    if (hour === 3) await JOBS.cleanup().catch(() => {});
+    if (hour === 3 || process.env.VERCEL === '1') await JOBS.cleanup().catch(() => {});
   } finally {
     running = false;
   }
