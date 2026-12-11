@@ -52,7 +52,7 @@ The repository includes a root Express entry point and `vercel.json`; Vercel dep
 1. Import this GitHub repository into Vercel and deploy the `main` branch.
 2. Add the environment variables from `.env.example` in **Project Settings → Environment Variables**. Use a publicly reachable MySQL 8 / MariaDB database; Vercel does not provide a MySQL server for this app. Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, a long random `SESSION_SECRET`, `APP_URL` to the deployed URL, and `TRUST_PROXY=1`.
 3. Run `npm run db:init` from a machine that can connect to that database before opening the app. Alternatively, import `database/schema.sql` and the migration files.
-4. Set a long random `CRON_SECRET` in Vercel. The configured hourly Vercel Cron calls `/api/cron` with this secret. Keep `INTERNAL_SCHEDULER=0` on Vercel; scheduled jobs are not run by a persistent process there.
+4. Set a long random `CRON_SECRET` in Vercel. The daily Vercel Cron calls `/api/cron` with this secret at 03:35 UTC (09:05 in the default `Asia/Kolkata` timezone). Keep `INTERNAL_SCHEDULER=0` on Vercel; scheduled jobs are not run by a persistent process there. The Vercel invocation also runs housekeeping, which otherwise runs at 03:00 in the app timezone.
 5. Add `GEMINI_API_KEY` and the SMTP settings if you want AI and email features. Open `/setup` on the deployed URL to create the administrator.
 
 **File attachments are not durable on Vercel:** the app writes uploads to the function's temporary `/tmp` directory, which can disappear between invocations. Configure a persistent object-storage service before relying on attachments in production. Database sessions and task data remain in MySQL.
